@@ -47,7 +47,6 @@ TURBINE_RUNS: Dict[Tuple[str, str], str] = {
     ("Faster R-CNN", "V2"): "faster_rcnn/faster_rcnn_inner",
     ("Faster R-CNN", "V3"): "faster_rcnn/faster_rcnn_adaptive_inner",
     ("Standard DETR", "V1"): "detr/detr_adaptive",
-    ("Standard DETR", "V2"): "detr/detr_inner",
     # SAHI re-runs from batch_scripts/train_turbine_sahi_reruns.sh (skipped until results exist).
     # detr/detr_adaptive_inner_siou, dfine/detr_adaptive and dfine/detr_adaptive_inner_siou were
     # trained on the older full-image split (turbine_split_stratified), not the SAHI tiles,

@@ -33,7 +33,6 @@ from tensorboard.backend.event_processing.event_accumulator import EventAccumula
 TURBINE_TB = {
     "Faster R-CNN V1": "runs/faster_rcnn_AdaptSampler_BaseLoss_2026-09-28_22-57-18",
     "Standard DETR V1": "runs/standard_detr_AdaptSampler_BaseLoss_2026-08-25_11-06-26",
-    "Standard DETR V2": "runs/standard_detr_NoSampler_InnerSIoU_2026-08-18_15-20-42",
     "Deformable DETR V1": "runs/deformable_detr_AdaptSampler_BaseLoss_2026-10-19_14-40-55",
 }
 CARIBOU_TB = {
