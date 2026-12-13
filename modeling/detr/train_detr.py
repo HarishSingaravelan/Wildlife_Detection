@@ -278,9 +278,12 @@ class DETRTrainerWithAblations(DETRWithExistingDataPipeline):
                 self.best_val_loss = checkpoint.get('best_val_loss', float('inf'))
                 self.epochs_without_improvement = checkpoint.get('epochs_without_improvement', 0)
 
-                # 1. THE LR OVERRIDE: Force the loaded optimizer to use the config LR
-                for param_group in self.optimizer.param_groups:
-                    param_group['lr'] = config['training']['learning_rate']
+                # 1. THE LR OVERRIDE: Force the loaded optimizer to use the config LR.
+                #    Set training.reset_lr_on_resume: false to keep the checkpoint's LRs,
+                #    so an interrupted run continues on the same StepLR schedule.
+                if config['training'].get('reset_lr_on_resume', True):
+                    for param_group in self.optimizer.param_groups:
+                        param_group['lr'] = config['training']['learning_rate']
 
                 # 2. THE SAMPLER MEMORY: Restore exact class distributions
                 if 'sampler_weights' in checkpoint and checkpoint['sampler_weights'] is not None:

@@ -1,0 +1,56 @@
+# Training config: remediated 3-class Caribou dataset (1024px stratified tiles).
+# Used by batch_scripts/train_remaining_runs.sh via modeling/detr/train_with_config.py.
+# Architecture, epochs, batch size, LR step, eval interval, ablation flags and output
+# paths are set per run on the command line.
+
+ablations:
+  use_adaptive_sampler: true
+  use_inner_siou: false
+
+training:
+  num_epochs: 150               # Standard DETR on Caribou peaked at epoch 90-120 of 400
+  batch_size: 4                 # same as Deformable DETR on Turbine
+  num_workers: 34
+  learning_rate: 0.00001
+  weight_decay: 0.0001
+  scheduler_step_size: 40
+  scheduler_gamma: 0.1
+  patience: 100
+  device: "cuda"
+  output_model_path: "models/deformable_caribou/deformable_sampler.pth"   # overridden
+  eval_every_n_epochs: 10
+  save_best_model: true
+  checkpoint_dir: "checkpoints/deformable_caribou/deformable_sampler/"    # overridden
+  save_checkpoint_every: 10
+  resume_checkpoint: null       # set automatically by --resume
+
+evaluation:
+  compute_pr_curve: true
+  compute_confusion_matrix: true
+  confidence_threshold: 0.1
+  iou_threshold: 0.5
+  save_plots: true
+  plots_dir: "metrics/deformable_caribou/deformable_sampler/"             # overridden
+  show_plots: false
+
+data:
+  train_images_dir: "../../../../shared/rc/turbine/Caribou/COCO_Dataset/images"
+  train_ann_file: "../../../../shared/rc/turbine/caribou_split_stratified/train/annotations.json"
+  val_images_dir: "../../../../shared/rc/turbine/Caribou/COCO_Dataset/images"
+  val_ann_file: "../../../../shared/rc/turbine/caribou_split_stratified/val/annotations.json"
+  test_images_dir: "../../../../shared/rc/turbine/Caribou/COCO_Dataset/images"
+  test_ann_file: "../../../../shared/rc/turbine/caribou_split_stratified/test/annotations.json"
+  background_ratio: 0.05
+  dynamic_background: True
+  min_bg_ratio: 0.00
+  max_bg_ratio: 0.50
+
+model:
+  num_object_classes: 4
+  class_names:
+   - "background"
+   - "Adult Caribou"
+   - "Calf Caribou"
+   - "Ghost Caribou"
+  architecture: "deformable_detr"   # overridden by --arch
+  pretrained_model: "SenseTime/deformable-detr"
