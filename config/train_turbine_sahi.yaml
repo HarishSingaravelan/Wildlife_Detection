@@ -1,0 +1,108 @@
+# Training config: SAHI 1024px Turbine tiles (52 classes with data; 55-entry class list).
+# Used by batch_scripts/train_remaining_runs.sh via modeling/detr/train_with_config.py.
+# Architecture, epochs, batch size, LR step, eval interval, ablation flags and output
+# paths are set per run on the command line.
+
+ablations:
+  use_adaptive_sampler: true
+  use_inner_siou: false
+
+training:
+  num_epochs: 400               # overridden by --epochs
+  batch_size: 16                # overridden by --batch-size
+  num_workers: 34
+  learning_rate: 0.00001
+  weight_decay: 0.0001
+  scheduler_step_size: 40
+  scheduler_gamma: 0.1
+  patience: 100
+  device: "cuda"
+  output_model_path: "models/unset.pth"         # overridden
+  eval_every_n_epochs: 5
+  save_best_model: true
+  checkpoint_dir: "checkpoints/unset/"         # overridden
+  save_checkpoint_every: 10
+  resume_checkpoint: null
+
+evaluation:
+  compute_pr_curve: true
+  compute_confusion_matrix: true
+  confidence_threshold: 0.1
+  iou_threshold: 0.5
+  save_plots: true
+  plots_dir: "metrics/unset/"                  # overridden
+  show_plots: false
+
+data:
+  train_images_dir: "../../../../shared/rc/turbine/turbine_sahi_tiles_1024/train"
+  train_ann_file: "../../../../shared/rc/turbine/turbine_sahi_tiles_1024/train/annotations.json"
+  val_images_dir: "../../../../shared/rc/turbine/turbine_sahi_tiles_1024/val"
+  val_ann_file: "../../../../shared/rc/turbine/turbine_sahi_tiles_1024/val/annotations.json"
+  test_images_dir: "../../../../shared/rc/turbine/turbine_sahi_tiles_1024/test"
+  test_ann_file: "../../../../shared/rc/turbine/turbine_sahi_tiles_1024/test/annotations.json"
+  background_ratio: 0.05
+  dynamic_background: True
+  min_bg_ratio: 0.00
+  max_bg_ratio: 0.50
+
+model:
+  num_object_classes: 56        # 55 classes + 1 background padding
+  class_names:
+   - "background"
+   - "red_tailed_hawk"
+   - "red_winged_blackbird"
+   - "ovenbird"
+   - "red_headed_woodpecker"
+   - "american_woodcock"
+   - "black_crowned_night_heron"
+   - "northern_flicker"
+   - "eastern_red_bat"
+   - "black_tern"
+   - "ring_necked_pheasant"
+   - "american_robin"
+   - "sharp_tailed_grouse"
+   - "silver_haired_bat"
+   - "northern_shoveler"
+   - "mallard"
+   - "eastern_bluebird"
+   - "tree_swallow"
+   - "common_merganser"
+   - "peregrine_falcon"
+   - "yellow_bellied_sapsucker"
+   - "brewers_blackbird"
+   - "herring_gull"
+   - "ferruginous_hawk"
+   - "hoary_bat"
+   - "little_brown_bat"
+   - "big_brown_bat"
+   - "pied_billed_grebe"
+   - "bufflehead"
+   - "rock_pigeon"
+   - "coopers_hawk"
+   - "american_coot"
+   - "lesser_yellowlegs"
+   - "willet"
+   - "upland_sandpiper"
+   - "brown_headed_cowbird"
+   - "other_bat"
+   - "great_horned_owl"
+   - "bobolink"
+   - "yellow_headed_blackbird"
+   - "northern_flicker_yellow_shafted"
+   - "cedar_waxwing"
+   - "snow_goose"
+   - "greater_white_fronted_goose"
+   - "canada_goose"
+   - "chestnut_collared_longspur"
+   - "mourning_dove"
+   - "house_sparrow"
+   - "franklins_gull"
+   - "white_throated_sparrow"
+   - "dark_eyed_junco"
+   - "barn_swallow"
+   - "other_songbird"
+   - "harriss_sparrow"
+   - "american_bittern"
+   - "unknown"
+  architecture: "deformable_detr"   # overridden by --arch
+  pretrained_model: "SenseTime/deformable-detr"
